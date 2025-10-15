@@ -8,16 +8,109 @@
 </head>
 <body>
     <h1>Gallery</h1>
+    <p><em>Click on any photo for a description.</em></p>
     <nav class="sidebar" style="position: fixed; left: 0; top: 0; height: 100%; width: 180px; background: #000000; padding-top: 40px;">
         <ul>
             <li><a href="index.html">About Me</a><a href="projects.html">Projects</a><a href="Experience.html">Experience</a><a href="Gallery.html">Gallery</a></li>
         </ul>
     </nav>
 
-    <div>
-        <img src="photos/bossChorus.jpg" alt="Boss CE-1 repair" style="width:auto; height:500px; object-fit:cover;">
-        <img src="photos/newPower.jpg" alt="Piano repair" style="width:auto; height:500px; object-fit:cover;">
-        <img src="photos/openPiano.jpg" alt="Piano repair" style="transform: rotate(270deg);width:auto; height:500px; object-fit:cover;">
+    <div class="gallery" style="display: flex; flex-wrap: wrap; gap: 24px;">
+        <!-- Gallery images will be loaded here -->
     </div>
+
+    <script>
+    async function fetchImages() {
+        const images = [
+            { src: 'photos/bossChorus.jpg', caption: 'Boss CE-1 repair'},
+            { src: 'photos/newPower.jpg', caption: 'Piano repair' },
+            { src: 'photos/openPiano.jpg', caption: 'Piano repair' },
+            { src: 'photos/arduinoBattleship.jpg', caption: 'Arduino Battleship'},
+            { src: 'photos/breadboardPhos.jpg', caption: 'Initial prototype of Phosphorescence'},
+            { src: 'photos/PaperPlasticPhos.jpg', caption: 'Initial draft of pedal enclosure'},
+            { src: 'photos/taillights.jpg', caption: 'Taillights FPGA circuit'}
+        ];
+
+        const gallery = document.querySelector('.gallery');
+
+        // Create modal for full image view
+        const modal = document.createElement('div');
+        modal.style.display = 'none';
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100vw';
+        modal.style.height = '100vh';
+        modal.style.background = 'rgba(0,0,0,0.8)';
+        modal.style.justifyContent = 'center';
+        modal.style.alignItems = 'center';
+        modal.style.zIndex = '1000';
+
+        const modalImg = document.createElement('img');
+        modalImg.style.maxWidth = '90vw';
+        modalImg.style.maxHeight = '90vh';
+        modal.appendChild(modalImg);
+
+        // Close modal on click
+        modal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            modalImg.src = '';
+        });
+
+        document.body.appendChild(modal);
+
+        for (const img of images) {
+            const container = document.createElement('div');
+            container.style.display = 'flex';
+            container.style.flexDirection = 'column';
+            container.style.alignItems = 'center';
+            container.style.width = '330px';
+            container.style.height = '330px';
+            container.style.background = '#fff';
+            container.style.border = '1px solid #ccc';
+            container.style.borderRadius = '5px';
+            container.style.overflow = 'hidden';
+            container.style.justifyContent = 'center';
+
+            const image = document.createElement('img');
+            image.src = img.src;
+            image.alt = img.caption;
+            image.style.width = '100%';
+            image.style.height = '100%';
+            image.style.objectFit = 'cover';
+            image.style.cursor = 'pointer';
+            image.title = 'Click to expand';
+
+            image.addEventListener('click', (e) => {
+                modalImg.src = img.src;
+                modal.style.display = 'flex';
+            });
+
+            const caption = document.createElement('div');
+            caption.textContent = img.caption;
+            caption.style.textAlign = 'center';
+            caption.style.fontSize = '1em';
+            caption.style.color = '#333';
+            caption.style.background = 'rgba(255,255,255,0.8)';
+            caption.style.width = '100%';
+            caption.style.position = 'absolute';
+            caption.style.bottom = '0';
+            caption.style.left = '0';
+            caption.style.padding = '6px 0';
+
+            // Wrap image and caption in a relative container for overlay
+            const frame = document.createElement('div');
+            frame.style.position = 'relative';
+            frame.style.width = '100%';
+            frame.style.height = '100%';
+            frame.appendChild(image);
+
+            container.appendChild(frame);
+            gallery.appendChild(container);
+        }
+    }
+
+    fetchImages();
+    </script>
 </body>
 </html>

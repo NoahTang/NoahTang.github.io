@@ -22,13 +22,26 @@
     <script>
     async function fetchImages() {
         const images = [
-            { src: 'photos/bossChorus.jpg', caption: 'Boss CE-1 repair'},
-            { src: 'photos/newPower.jpg', caption: 'Piano repair' },
-            { src: 'photos/openPiano.jpg', caption: 'Piano repair' },
-            { src: 'photos/arduinoBattleship.jpg', caption: 'Arduino Battleship'},
-            { src: 'photos/breadboardPhos.jpg', caption: 'Initial prototype of Phosphorescence'},
-            { src: 'photos/PaperPlasticPhos.jpg', caption: 'Initial draft of pedal enclosure'},
-            { src: 'photos/taillights.jpg', caption: 'Taillights FPGA circuit'}
+            { src: 'photos/bossChorus.jpg', caption: 'Boss CH-1 Repair', 
+                text: 'A new op-amp soldered on using components on hand. The original board used SMD components, so I needed to add a perfboard breakout with my through-hole op-amp.'},
+            { src: 'photos/newPower.jpg', caption: 'Casio Privia Repair',
+                text: 'The new power connector soldered on...'},
+            { src: 'photos/openPiano.jpg', caption: 'Casio Privia Repair',
+                text: 'I had to remove many screws to open this piano.'
+            },
+            { src: 'photos/arduinoBattleship.jpg', caption: 'Arduino Battleship',
+                text: 'The "game console" we constructed with two pairs of joystick controllers and screensfor either player.'
+            },
+            { src: 'photos/breadboardPhos.jpg', caption: 'Initial Prototype of Phosphorescence',
+                text: 'The chaos of my initial prototype for the reverb pedal.'
+            },
+            { src: 'photos/PaperPlasticPhos.jpg', caption: 'Initial Draft of PhosphorescencePedal Enclosure',
+                text: 'When I was designing the pedal enclosure, I 3D printed it, printed the design, and taped it on. I called this the "paper plastic prototype".'
+            },
+            { src: 'photos/taillights.jpg', caption: 'Taillights FPGA Circuit'},
+            { src: 'photos/ECE136AFourier.jpg', caption: 'Viewing the Fourier Plane (ECE136A)',
+                text: 'The spatial Fourier transform of an optical signal via a biconvex lens.'
+            }
         ];
 
         const gallery = document.querySelector('.gallery');
@@ -41,15 +54,46 @@
         modal.style.left = '0';
         modal.style.width = '100vw';
         modal.style.height = '100vh';
-        modal.style.background = 'rgba(0,0,0,0.8)';
+        modal.style.background = 'rgba(0,0,0,0.9)';
         modal.style.justifyContent = 'center';
         modal.style.alignItems = 'center';
         modal.style.zIndex = '1000';
 
         const modalImg = document.createElement('img');
         modalImg.style.maxWidth = '90vw';
-        modalImg.style.maxHeight = '90vh';
+        modalImg.style.maxHeight = '70vh';
         modal.appendChild(modalImg);
+
+        const modalCaptionHeader = document.createElement('div');
+        modalCaptionHeader.style.color = '#fff';
+        modalCaptionHeader.style.fontSize = '30px';
+        modalCaptionHeader.style.marginLeft = '30px';
+
+        const modalCaptionText = document.createElement('div');
+        modalCaptionText.style.color = '#fff';
+        modalCaptionText.style.fontSize = '20px';
+        modalCaptionText.style.marginLeft = '30px';
+
+        // create a vertical wrapper so header and text stack
+        const captionWrapper = document.createElement('div');
+        captionWrapper.style.display = 'flex';
+        captionWrapper.style.flexDirection = 'column';
+        captionWrapper.style.alignItems = 'flex-start';
+        captionWrapper.style.marginLeft = '30px';
+        captionWrapper.style.maxWidth = 'calc(50vw - 100px)';
+
+        // move header into the wrapper and add the text
+        captionWrapper.appendChild(modalCaptionHeader);
+        captionWrapper.appendChild(modalCaptionText);
+        modal.appendChild(captionWrapper);
+
+        // prevent the following modal.appendChild(modalCaptionText) from moving the text out of the wrapper
+        const _origAppend = modal.appendChild.bind(modal);
+        modal.appendChild = function(node) {
+            if (node === modalCaptionText) return node;
+            return _origAppend(node);
+        };
+        modal.appendChild(modalCaptionText);
 
         // Close modal on click
         modal.addEventListener('click', () => {
@@ -79,13 +123,16 @@
             image.style.height = '100%';
             image.style.objectFit = 'cover';
             image.style.cursor = 'pointer';
-            image.title = 'Click to expand';
+            image.title = img.caption;
 
             image.addEventListener('click', (e) => {
                 modalImg.src = img.src;
+                modalCaptionHeader.textContent = img.caption;
+                modalCaptionText.textContent = img.text;
                 modal.style.display = 'flex';
             });
-
+            
+            /*
             const caption = document.createElement('div');
             caption.textContent = img.caption;
             caption.style.textAlign = 'center';
@@ -96,7 +143,7 @@
             caption.style.position = 'absolute';
             caption.style.bottom = '0';
             caption.style.left = '0';
-            caption.style.padding = '6px 0';
+            caption.style.padding = '6px 0';*/
 
             // Wrap image and caption in a relative container for overlay
             const frame = document.createElement('div');

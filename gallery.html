@@ -10,9 +10,12 @@
     <link rel ="stylesheet" href="style.css">
 </head>
 <body>
+
+    {% include sidebar.html %}
+    
     <h1>Gallery</h1>
     <p><em>Click on any photo for a description.</em></p>
-    {% include sidebar.html %}
+    
 
     <div class="gallery" style="display: flex; flex-wrap: wrap; gap: 24px;">
         <!-- Gallery images will be loaded here -->

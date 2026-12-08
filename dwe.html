@@ -1,0 +1,63 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Projects</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel ="stylesheet" href="style.css">
+</head>
+<body>
+    {% include sidebar.html %}
+    
+    <h1>DeepWater Exploration Internship</h1>
+
+    <img src="photos\dwe.jpg" alt="hauv" style="width:50%; height:auto; display:block; object-fit:cover;">
+
+    <section>
+        <h2><em>Overview</em></h2>
+        <p>As the Electrical Engineering Intern, I worked on diverse projects in hardware, including thermal management, PCB design, and product assembly/documentation.
+            Below is an overview of the work I am the most proud of. 
+        </p>
+    </section>
+
+    <section>
+        <h2><em>Responsibilities</em></h2>
+        <h3>PCB Design for Testing and Validation</h3>
+        I designed two ATMega32U4 based PCBs for 1. Testing the <a href = "https://dwe.ai/products/aqualux-max" target = "_blank">aquaLUX</a> product line and 2. Controlling the ROV.
+        
+        <h4>aquaLUX Testing Board</h4>
+        <ul>
+            <li>- Power select switch between USB power and integrated switching power supply.</li>
+            <li>- Current sensing capabilities using INA226 current sensor.</li>
+            <li>- I2C screen for feedback to user.</li>
+            <li>- Integrated rotary encoder for user control.</li>
+        </ul>
+
+        <h4>Joystick Controller Board</h4>
+        <ul>
+            <li>- Simple interface board for two x,y joysticks, one z joystick, and four switches.</li>
+        </ul>
+
+        <h3>ROV Jetson Orin NX and Thermal Upgrades</h3>
+        <p>I designed an advanced cooling solution for the Jetson Orin NX within the electronics enclosure on the ROV
+            which uses thermal tubing to funnel heat from the computer to the endcap. I designed, modeled, and then implemented
+            the custom fitted heatsink and thermal tubing interfaces for the endcap. The design relied on the endcap's large thermal mass and interface
+            with the outside environment (water), which allowed for effective transient and solid state cooling of the system.
+        </p>
+
+        <h3>Subsea Vision Computer (SVC) Assembly and Documentation</h3>
+        <p>I learned the process to assemble <a href="https://dwe.ai/products/svc-pro" target="_blank"> Subsea Vision Computers </a>
+            and created detailed documentation of the process. 
+        </p>
+    </section>
+
+    <section>
+        <h2><em>Acknowledgments</em></h2>
+        <p>I would like to thank Jiajer Ho for providing the opportunity to work at DWE.</p>
+    </section>
+
+</body>
+</html>
